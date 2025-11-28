@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<title>3D Друк Pro</title>
+
+<style>
+  body {
+    background-image: url('background.png'); /* 🔹 сюди встав назву свого файлу */
+    background-size: cover;       /* розтягнути по екрану */
+    background-position: center;  /* центрувати */
+    background-repeat: no-repeat; /* не повторювати */
+    background-attachment: fixed; /* фон залишається при скролі */
+  }
+</style>
+
+<style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #b3b3b3;
+      color: #e6e6e6;
+    }
+
+    header {
+      background: linear-gradient(to right, #4dc7ff, #ff00d0);
+      color: #fff;
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    .description {
+      text-align: center;
+      padding: 30px;
+      background-color: #3c3c3c;
+      color: #e6e6e6;
+    }
+
+    .services {
+      display: flex;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      padding: 50px;
+    }
+
+    .card {
+      background: #262626;
+      border: 1px solid #8c0000;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(13, 13, 13, 0.3);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #a600ff;
+      margin-top: 0;
+    }
+
+    .card p {
+      color: #d2d2d2;
+    }
+
+    
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding: 40px;
+}
+
+
+    .gallery-item {
+      background-color: #3f3f3f;
+      border: 1px solid #ae00ff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .gallery-item p {
+      margin-top: 10px;
+      color: #dcdcdc;
+    }
+
+    footer {
+      text-align: center;
+      background: linear-gradient(to right, rgb(127, 33, 94), #5D547FFF);
+      color: white;
+      padding: 15px;
+      position: relative;
+    }
+
+    .copyright {
+      margin-top: 30px;
+      font-size: 0.9em;
+    }
+  
+
+.gallery-item img {
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+
+.gallery-zoom {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: zoom-in;
+  background-size: 100%;
+  background-position: center;
+  transition: background-size 0.3s ease, background-position 0.1s ease;
+}
+.gallery-zoom:hover {
+  background-size: 200%;
+}
+</style>
+<style>
+/* Базова адаптивність для мобільних */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .container, .content, .section {
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+
+  h1, h2, h3, p {
+    word-wrap: break-word;
+  }
+}
+</style>
+<style>
+.telegram-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 280px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.telegram-header {
+  display: flex;
+  align-items: center;
+  background: #51affc;
+  color: white;
+  padding: 10px;
+}
+
+.telegram-header img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.telegram-info .name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.telegram-info a {
+  color: #e0f8ff;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.telegram-body {
+  padding: 10px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.telegram-body p {
+  margin: 10px 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.telegram-button {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 8px 14px;
+  background: #b6358f;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.telegram-button:hover {
+  background: #2a9c9a;
+}
+</style>
+<style>
+.telegram-widget {
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.telegram-widget.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+</style>
+<style>
+.card {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s ease-out;
+}
+.card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+</style>
+
+
+
+
+
+
+
+<style>
+.description {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+}
+.description h2 {
+  margin: 5px 0;
+}
+.description p {
+  margin: 0;
+}
+</style>
+
+</head>
+<body>
+<header>
+
+<div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+  <img alt="Логотип" src="logo.png" style="height: 99px; width: 99px; border-radius: 8%; object-fit: cover; cursor: default;"/>
+  <h1 style="margin: 0; font-size: 2em;">Стильна оселя</h1>
+</div>
+
+ 
+</header>
+<section class="description">
+<h2>Високоякісний 3D друк на замовлення: від моделі до готового продукту</h2>
+<p>Індивідуальні рішення для дому, бізнесу або творчих проєктів</p>
+</section>
+
+
+<section class="gallery">
+<div class="gallery-item">
+<a href="product6.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img1.jpg');"></div></a>
+<p>Поличка
+ </p>
+</div>
+<div class="gallery-item">
+<a href="product7.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img2.jpg');"></div></a>
+<p>Тримач для зубних щіток</p>
+</div>
+<div class="gallery-item">
+<a href="product8.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img3.jpg');"></div></a>
+<p>Тримач для фену</p>
+</div>
+<div class="gallery-item">
+<a href="product9.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img4.jpg');"></div></a>
+<p>Підставка для бритви</p>
+</div>
+<div class="gallery-item">
+<a href="product10.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img5.jpg');"></div></a>
+<p>Кутова поличка</p>
+</div>
+<div class="gallery-item">
+<a href="product11.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img6.jpg');"></div></a>
+<p> Парний гачок</p>
+</div>
+<div class="gallery-item">
+<a href="product12.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img7.jpg');"></div></a>
+<p>Тримач паперових рушників</p>
+</div>
+
+<div class="gallery-item">
+<a href="product14.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img8.jpg');"></div></a>
+<p>Брелки-клікери</p>
+</div>
+<div class="gallery-item">
+<a href="product15.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img9.jpg');"></div></a>
+<p> Підставка для біжутерії</p>
+</div>
+<div class="gallery-item">
+<a href="product16.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img10.jpg');"></div></a>
+<p>Підсвічник</p>
+</div>
+<div class="gallery-item">
+<a href="product17.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img11.jpg');"></div></a>
+<p>Полички</p>
+</div>
+<div class="gallery-item">
+<a href="product18.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img12.jpg');"></div></a>
+<p> Товар в дорозі</p>
+</div>
+<div class="gallery-item">
+<a href="product19.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img19.jpg');"></div></a>
+<p> Цікаві тропічні душові лійки</p>
+</div>
+<div class="gallery-item">
+<a href="product20.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img20.jpg');"></div></a>
+<p> Незвичайний тропічний душ</p>
+</div>
+<div class="gallery-item">
+<a href="product21.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img21.jpg');"></div></a>
+<p> Товар в дорозі</p>
+</div>
+<div class="gallery-item">
+<a href="product22.html" style="display:block; cursor:pointer; text-decoration:none; color:inherit;"><div class="gallery-zoom" style="background-image: url('img22.jpg');"></div></a>
+<p> Товар в дорозі</p>
+</div>
+</section>
+ 
+ 
+ 
+<section class="services">
+  <div class="card">
+    <h3>Функціональні прототипи</h3>
+    <p>Швидке виготовлення точних моделей для тестування перед масовим виробництвом.</p>
+  </div>
+  <div class="card">
+    <h3>Персоналізовані вироби</h3>
+    <p>Індивідуальні моделі, подарунки, сувеніри, створені за вашим задумом.</p>
+  </div>
+  <div class="card">
+    <h3>Деталі для техніки</h3>
+    <p>Друк запасних частин або кастомних компонентів для пристроїв та механізмів.</p>
+  </div>
+  <div class="card">
+    <h3>Архітектурні моделі</h3>
+    <p>Макети будівель та елементів інтер’єру для візуалізації проєктів.</p>
+  </div>
+</section>
+
+
+</section><span -- style="color: #29AAE7FF; -webkit-font-smoothing: antialiased; font-smooth: always; " блок="" контактний="">
+<style>
+.contact-section {
+    background: #e6f4fa;
+    padding: 20px;
+    text-align: center;
+    border-top: 2px solid #29AAE7;
+    border-bottom: 2px solid #29AAE7;
+}
+.contact-section h2 {
+    color: #0077aa;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.contact-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+}
+.contact-section li {
+    margin: 8px 0;
+    font-size: 18px;
+}
+.contact-section a {
+    color: #07a5e9;
+    text-decoration: none;
+    font-weight: bold;
+}
+.contact-section a:hover {
+    text-decoration: underline;
+}
+@media (max-width: 600px) {
+    .contact-section h2 {
+        font-size: 18px;
+    }
+    .contact-section li {
+        font-size: 16px;
+    }
+}
+
+</style>
+<!-- Контактний блок -->
+<style>
+.contact-section {
+    background: linear-gradient(135deg, #29AAE7, #35B6B4);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-top: 2px solid #ffffff33;
+}
+.contact-section h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.contact-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+}
+.contact-section li {
+    margin: 8px 0;
+    font-size: 18px;
+}
+.contact-section a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+}
+.contact-section a:hover {
+    text-decoration: none;
+}
+@media (max-width: 600px) {
+    .contact-section h2 {
+        font-size: 18px;
+    }
+    .contact-section li {
+        font-size: 16px;
+    }
+}
+</style>
+<!-- Контактний блок -->
+<style>
+.contact-section {
+    background: linear-gradient(135deg, #1e3c72, #2a984b);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-top: 2px solid #ffffff33;
+}
+.contact-section h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.contact-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+}
+.contact-section li {
+    margin: 8px 0;
+    font-size: 18px;
+}
+.contact-section a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+}
+.contact-section a:hover {
+    text-decoration: none;
+}
+@media (max-width: 600px) {
+    .contact-section h2 {
+        font-size: 18px;
+    }
+    .contact-section li {
+        font-size: 16px;
+    }
+}
+</style>
+<!-- Контактний блок -->
+<div class="contact-section">
+<h2 style="color: white;">Для замовлення зв’яжіться з нами</h2>
+<ul>
+<li>
+<a href="product2.html" style="display:inline-block; cursor:pointer;"><img alt="Phone" src="https://cdn-icons-png.flaticon.com/512/455/455705.png" style="vertical-align: middle; width: 20px;"/></a>
+            Телефон: <a href="tel:+380509294352">+380983055357</a>
+</li>
+<li>
+<a href="product3.html" style="display:inline-block; cursor:pointer;"><img src="https://cdn-icons-png.flaticon.com/24/2111/2111646.png" style="vertical-align: middle;"/></a>
+            Telegram: <a href="https://t.me/your_telegram_username" target="_blank">https://t.me/Manager_Katet</a>
+</li>
+<li>
+<a href="product4.html" style="display:inline-block; cursor:pointer;"><img src="https://cdn-icons-png.flaticon.com/24/3536/3536445.png" style="vertical-align: middle;"/></a>
+            Viber: <a href="viber://chat?number=+38050123458" target="_blank">+380983055357</a>
+</li>
+</ul>
+</div>
+<style>
+.contact-section {
+    background: linear-gradient(to right, #4dc7ff, #ff00d0);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-top: 2px solid #ffffff33;
+}
+.contact-section h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.contact-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+}
+.contact-section li {
+    margin: 8px 0;
+    font-size: 18px;
+}
+.contact-section a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+}
+.contact-section a:hover {
+    text-decoration: none;
+}
+@media (max-width: 600px) {
+    .contact-section h2 {
+        font-size: 18px;
+    }
+    .contact-section li {
+        font-size: 16px;
+    }
+}
+</style>
+
+
+<style>
+/* 🔹 Адаптація каталогу під телефон (2 товари в ряд) */
+@media (max-width: 768px) {
+  .gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* дві колонки */
+    gap: 15px !important;
+    padding: 15px !important;
+    justify-items: center;
+  }
+
+  .gallery-item {
+    width: 100%;
+    max-width: 180px;
+    background-color: #3f3f3f;
+    border: 1px solid #1aff00;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .gallery-item .gallery-zoom {
+    width: 100%;
+    padding-top: 100%;
+    background-size: cover;
+    border-radius: 8px;
+  }
+
+  .gallery-item p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e6e6e6;
+    line-height: 1.2;
+  }
+}
+</style>
+
+
+
+<footer style="text-align:center; padding:20px; font-size:14px; color:white; background: linear-gradient(to right, #4dc7ff, #ff00d0);">
+    Всі права захищені
+</footer>
+<script>
+document.querySelectorAll('.gallery-zoom').forEach(function(el) {
+  el.addEventListener('mousemove', function(e) {
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.backgroundPosition = `${x}% ${y}%`;
+  });
+  el.addEventListener('mouseleave', function() {
+    el.style.backgroundPosition = 'center';
+  });
+});
+</script>
+<div class="telegram-widget">
+<div class="telegram-header">
+<a href="product5.html" style="display:inline-block; cursor:pointer;"><img alt="Менеджер" src="ввв.jpg"/></a>
+<div class="telegram-info">
+<div class="name">Менеджер Катерина</div>
+</div>
+</div>
+<div class="telegram-body">
+<p>Зробити замовлення 👋</p>
+<a class="telegram-button" href="https://t.me/+380509435824" target="_blank">Відкрити чат</a>
+</div>
+</div>
+<script>
+document.addEventListener("scroll", function () {
+  const scrollPosition = window.scrollY + window.innerHeight;
+  const totalHeight = document.documentElement.scrollHeight;
+  const widget = document.querySelector(".telegram-widget");
+  if (scrollPosition >= totalHeight - 50) {
+    widget.classList.add("visible");
+  } else {
+    widget.classList.remove("visible");
+  }
+});
+</script>
+
+<script>
+ document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".slides img").forEach(img => {
+    if (!img.src || img.src.endsWith("/") || img.src.includes("undefined")) {
+      img.remove(); // видаляє зайвий <img>
+    }
+  });
+});
+</script>
+
+<script>
+ document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".gallery img").forEach(img => {
+    if (!img.getAttribute("src") || img.getAttribute("src").trim() === "") {
+      img.style.display = "none";
+    }
+  });
+});
+</script>
+
+
+<style>
+@media (max-width: 768px) {
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden; /* прибирає горизонтальну прокрутку */
+  }
+
+  /* 4 блоки у секції "services" по 2 в ряд */
+  .services {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    padding: 15px !important;
+    justify-items: center;
+  }
+
+  .services .card {
+    width: 100%;
+    max-width: 180px;
+    text-align: center;
+    background: #3f3f3f;
+    border: 1px solid #00ffaa;
+    border-radius: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+   
+
+  /* Підгонка текстів під мобільний */
+  .card h3 {
+    font-size: 16px;
+  }
+  .card p {
+    font-size: 13px;
+  }
+}
+</style>
+
+
+<!-- Improved Chatbot Styling -->
+<style></style></span></body></html>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 200); // затримка 3с між картками
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+ 
+
+
+ 
+
+
